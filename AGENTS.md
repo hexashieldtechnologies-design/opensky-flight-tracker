@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project structure
+- `src/` is the Windows Sky landing page (TanStack Start). `desktop/` is the Electron desktop program, forked from Opensky (MIT): plain CommonJS, its own package.json, tests (`node --test`) and prettier config. Why: the two ship separately, so neither imports the other.
+- Desktop colours, sizes and radii live in `desktop/design/tokens.json`; run `node scripts/design.js` in `desktop/` to regenerate `app/tokens.css`. Why: its tests reject raw values and check text contrast.
+- Never install `desktop/` dependencies or build output inside the project; stage Windows packaging under `/tmp`. Why: Electron output is hundreds of MB.
+- Keep the upstream MIT `desktop/LICENSE` and the Opensky credit on the site. Why: the licence requires it.

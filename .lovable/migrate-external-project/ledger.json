@@ -1,0 +1,58 @@
+[
+  {
+    "capability": "code: Electron desktop app (app/, assets/, bin/, scripts/, test/)",
+    "source": "github saadkamal/opensky @ v0.9.9 (MIT)",
+    "outcome": "node --test passes (1270 pass, 6 skipped) after rebrand; not launched on Windows",
+    "status": "verified",
+    "next_action": "user opens the ZIP build on a Windows PC"
+  },
+  {
+    "capability": "landing page",
+    "source": "docs/index.html (GitHub Pages)",
+    "outcome": "new liquid glass page at /; demo, FAQ and download link checked in a browser",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "schema / records / auth identities / authorization / uploaded files",
+    "source": "none in source (local desktop app, no backend)",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "external providers (ChatGPT sign-in, OpenAI, Gemini, OpenRouter, Vercel, DeepSeek, TrustedRouter, custom server)",
+    "source": "app/providers.js and friends",
+    "outcome": "preserved unchanged; keys are entered by each user inside the desktop app",
+    "status": "preserved_unverified",
+    "next_action": "user tests on a Windows PC"
+  },
+  {
+    "capability": "on-device voice (whisper server) and local model (llama server)",
+    "source": "vendor binaries built by scripts/whisper.js and scripts/llama.js on Windows",
+    "outcome": "cannot be compiled in this sandbox; not bundled",
+    "status": "blocked",
+    "next_action": "run `npm run servers` then `npm run dist` on a Windows PC"
+  },
+  {
+    "capability": "auto-update from GitHub releases",
+    "source": "app/updates.js -> saadkamal/opensky releases",
+    "outcome": "update checks disabled until a feed is set in desktop/app/updates.js",
+    "status": "verified",
+    "next_action": "set `feed` when own releases exist"
+  },
+  {
+    "capability": "code signing and installer (.exe setup)",
+    "source": "electron-builder NSIS + publisher certificate",
+    "outcome": "unsigned ZIP only from this sandbox",
+    "status": "blocked",
+    "next_action": "sign and build installer on Windows with own certificate"
+  },
+  {
+    "capability": "verification",
+    "source": "node --test suite",
+    "outcome": "unit suite green; Electron could not start in the sandbox (no display driver), so the Windows build is unlaunched",
+    "status": "partial",
+    "next_action": "run on Windows"
+  }
+]
